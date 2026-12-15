@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeanne Duval — Portfolio Character Artist</title>
+  
+  <!-- Importation de Google Fonts (seule ressource en ligne autorisée) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=New+Rocker&display=swap" rel="stylesheet">
+  
+  <!-- Feuille de style locale avec chemin relatif -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Couche fond spatial + étoiles Pixel Art avec bavure phosphore CRT + scanlines par-dessus -->
+  <div class="crt-base-bg" aria-hidden="true"></div>
+  <div class="pixel-space-bg" aria-hidden="true"></div>
+  <div class="crt-scanlines" aria-hidden="true"></div>
+
+  <!-- Header fixe pleine largeur : gauche = nom + portfolio, droite = navigation -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Nom + Portfolio tout à gauche -->
+      <a href="#accueil" class="brand" data-target="accueil">
+        <span class="brand-name">Jeanne Duval</span>
+        <span class="brand-badge">Portfolio</span>
+      </a>
+
+      <!-- Bouton menu pour mobile -->
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+
+      <!-- Liens de navigation tout à droite -->
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="#accueil" class="nav-link active" data-target="accueil">Accueil</a></li>
+          <li><a href="#galerie" class="nav-link" data-target="galerie">Galerie</a></li>
+          <li><a href="#contact" class="nav-link" data-target="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenu principal divisé en 3 sections -->
+  <main>
+    <!-- =====================================================================
+         SECTION 1 : ACCUEIL
+         ===================================================================== -->
+    <section id="accueil" class="page-section hero-section">
+      <!-- Vidéo d'arrière-plan locale : lecture automatique, muette, en boucle, sans contrôles -->
+      <video class="hero-bg-video" autoplay muted loop playsinline>
+        <source src="media/acceuil.mp4" type="video/mp4">
+      </video>
+      
+      <!-- Voile d'assombrissement léger pour la lisibilité du texte -->
+      <div class="hero-video-tint" aria-hidden="true"></div>
+
+      <!-- Contenu textuel au premier plan -->
+      <div class="hero-content">
+        <h1 class="hero-title">Jeanne Duval</h1>
+        <h2 class="hero-subtitle">Character Artist</h2>
+        
+        <p class="hero-description">
+          Étudiante en fin de cursus Game Art, je recherche un stage de fin d'étude.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2 : GALERIE
+         ===================================================================== -->
+    <section id="galerie" class="page-section gallery-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Galerie</h2>
+        </div>
+
+        <div class="projects-list" id="projects-list">
+
+          <!-- ==================== DÉBUT PROJET : PRINCESSE ==================== -->
+          <article class="project-block">
+            <header class="project-header">
+              <h3 class="project-title">Princesse</h3>
+              <p class="project-meta">Zbrush, Marvelous designer</p>
+            </header>
+
+            <!-- Visuel principal pleine largeur -->
+            <figure class="project-main-media">
+              <img src="media/projet-princesse/princesse_rendu.jpg" alt="Princesse — Rendu principal" class="lightbox-trigger">
+            </figure>
+
+            <!-- Grille breakdown (4 colonnes desktop, 2 colonnes mobile) -->
+            <div class="project-breakdown">
+              <figure class="breakdown-item">
+                <img src="media/projet-princesse/princesse_zoom.jpg" alt="Princesse — Gros plan" class="lightbox-trigger">
+              </figure>
+              <figure class="breakdown-item">
+                <img src="media/projet-princesse/princesse_zoom_2.jpg" alt="Princesse — Détails" class="lightbox-trigger">
+              </figure>
+              <figure class="breakdown-item">
+                <img src="media/projet-princesse/princesse_clay.jpg" alt="Princesse — Clay" class="lightbox-trigger">
+              </figure>
+            </div>
+          </article>
+          <!-- ===================== FIN PROJET : PRINCESSE ===================== -->
+
+          <!-- ===================== DÉBUT PROJET : DAZZLER ===================== -->
+          <article class="project-block">
+            <header class="project-header">
+              <h3 class="project-title">Dazzler</h3>
+              <p class="project-meta">Zbrush, Blender</p>
+            </header>
+
+            <!-- Visuel principal pleine largeur -->
+            <figure class="project-main-media">
+              <img src="media/projet-dazzler/dazzler_rendu.jpg" alt="Dazzler — Rendu principal" class="lightbox-trigger">
+            </figure>
+
+            <!-- Grille breakdown -->
+            <div class="project-breakdown">
+              <figure class="breakdown-item">
+                <img src="media/projet-dazzler/dazzler_clay.jpg" alt="Dazzler — Clay" class="lightbox-trigger">
+              </figure>
+              <figure class="breakdown-item">
+                <video src="media/projet-dazzler/dazzler_paralaxe.mp4" data-video-mode="loop" autoplay muted loop playsinline class="lightbox-trigger"></video>
+              </figure>
+            </div>
+
+            <!-- Crédits -->
+            <div class="project-footer">
+              <p class="project-credits">
+                Fan-art de Dazzler de Marvel
+              </p>
+            </div>
+          </article>
+          <!-- ====================== FIN PROJET : DAZZLER ====================== -->
+
+          <!-- ======================= DÉBUT PROJET : GUN ======================= -->
+          <article class="project-block">
+            <header class="project-header">
+              <h3 class="project-title">Gun</h3>
+              <p class="project-meta">Blender, Substance painter</p>
+            </header>
+
+            <!-- Visuel principal pleine largeur -->
+            <figure class="project-main-media">
+              <img src="media/projet-gun/gun_rendu.jpg" alt="Gun — Rendu principal" class="lightbox-trigger">
+            </figure>
+
+            <!-- Grille breakdown -->
+            <div class="project-breakdown">
+              <figure class="breakdown-item">
+                <img src="media/projet-gun/gun_wireframe.jpg" alt="Gun — Wireframe" class="lightbox-trigger">
+              </figure>
+              <figure class="breakdown-item">
+                <img src="media/projet-gun/gun_texture.jpg" alt="Gun — Texture" class="lightbox-trigger">
+              </figure>
+            </div>
+          </article>
+          <!-- ======================== FIN PROJET : GUN ======================== -->
+
+          <!-- ==================== DÉBUT PROJET : DEATHCLAWS =================== -->
+          <article class="project-block">
+            <header class="project-header">
+              <h3 class="project-title">Deathclaws</h3>
+              <p class="project-meta">Zbrush, Blender, Substance painter</p>
+            </header>
+
+            <!-- Visuel principal pleine largeur -->
+            <figure class="project-main-media">
+              <img src="media/projet-deathclaws/deathclaws_rendu.jpg" alt="Deathclaws — Rendu principal" class="lightbox-trigger">
+            </figure>
+
+            <!-- Grille breakdown (4 colonnes desktop, 2 colonnes mobile) -->
+            <div class="project-breakdown">
+              <figure class="breakdown-item">
+                <img src="media/projet-deathclaws/deathclaws_zoom.jpg" alt="Deathclaws — Zoom" class="lightbox-trigger">
+              </figure>
+              <figure class="breakdown-item">
+                <img src="media/projet-deathclaws/deathclaws_wireframe.jpg" alt="Deathclaws — Wireframe" class="lightbox-trigger">
+              </figure>
+              <figure class="breakdown-item">
+                <img src="media/projet-deathclaws/deathclaws_texture.jpg" alt="Deathclaws — Texture" class="lightbox-trigger">
+              </figure>
+            </div>
+
+            <!-- Crédits -->
+            <div class="project-footer">
+              <p class="project-credits">
+                Fan-art d'un deathclaws du jeu Fallout de Bethesda
+              </p>
+            </div>
+          </article>
+          <!-- ===================== FIN PROJET : DEATHCLAWS ==================== -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 : CONTACT
+         ===================================================================== -->
+    <section id="contact" class="page-section contact-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Contact</h2>
+        </div>
+
+        <!-- Grille sur 2 colonnes (1 seule sur téléphone) -->
+        <div class="contact-grid">
+          
+          <!-- Colonne de gauche : Présentation et logiciels -->
+          <div class="contact-info">
+            <p class="contact-bio">
+              Avec la volonté de devenir Character Artist, je recherche un stage de fin d'étude.
+            </p>
+
+            <div class="software-block">
+              <ul class="software-tags">
+                <li>Zbrush</li>
+                <li>Blender</li>
+                <li>Maya</li>
+                <li>Substance painter</li>
+                <li>Marvelous Designer</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Colonne de droite : CV, E-mail et réseaux -->
+          <div class="contact-actions">
+            <div class="action-group">
+              <div class="primary-links">
+                <a href="media/cv.pdf" download class="btn-accent">Télécharger mon CV [PDF]</a>
+                <div class="email-protected" id="email-protected" data-u="jeanne.dvl06" data-d="gmail.com"><noscript>[Activer JavaScript pour afficher l'adresse]</noscript></div>
+              </div>
+            </div>
+
+            <div class="action-group">
+              <div class="social-links">
+                <a href="https://user-3781169.artstation.com/" target="_blank" rel="noopener noreferrer" class="social-btn">ArtStation ↗</a>
+                <a href="https://www.linkedin.com/in/jeanne-duval-89b8ab32b/" target="_blank" rel="noopener noreferrer" class="social-btn">LinkedIn ↗</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page discret -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <span>© 2026 Jeanne Duval — Portfolio Character Artist</span>
+    </div>
+  </footer>
+
+  <!-- Modale plein écran (Lightbox) pour afficher les images et vidéos au clic -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Fermer l'aperçu">Fermer [ESC]</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightbox-img">
+      <video src="" id="lightbox-video" autoplay muted loop playsinline></video>
+    </div>
+  </div>
+
+  <!-- Script local sans module -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -191,6 +191,38 @@ document.addEventListener("DOMContentLoaded", function () {
   updateActiveNav();
 
   // ==========================================================================
+  // Parallaxe au défilement : personnage (position v18) + flare (2x plus rapide)
+  // ==========================================================================
+  var heroSectionEl = document.getElementById("accueil");
+  var heroCharWrap = document.querySelector(".hero-character-wrap");
+  var parallaxTicking = false;
+
+  function updateHeroParallax() {
+    parallaxTicking = false;
+    if (!heroSectionEl || !heroCharWrap) return;
+
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    var heroHeight = heroSectionEl.offsetHeight || window.innerHeight;
+
+    if (scrollY <= heroHeight * 1.2) {
+      var charOffset = scrollY * 0.16;
+      // Le conteneur .hero-char-box descend de charOffset, et le flare à l'intérieur ajoute charOffset (= 2x au total)
+      heroCharWrap.style.setProperty("--char-parallax", charOffset.toFixed(1) + "px");
+      heroCharWrap.style.setProperty("--flare-parallax", charOffset.toFixed(1) + "px");
+    }
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!parallaxTicking) {
+      window.requestAnimationFrame(updateHeroParallax);
+      parallaxTicking = true;
+    }
+  }, { passive: true });
+  window.addEventListener("resize", updateHeroParallax);
+  updateHeroParallax();
+
+
+  // ==========================================================================
   // Gestion des vidéos interactives (Hover/Touch & Double vidéo loupe cercle)
   // ==========================================================================
   function ensureMuted(video) {
@@ -229,12 +261,6 @@ document.addEventListener("DOMContentLoaded", function () {
       video.pause();
 
       var container = video.parentElement;
-      if (container && !container.querySelector(".video-hover-badge")) {
-        var badge = document.createElement("span");
-        badge.className = "video-hover-badge";
-        badge.textContent = "▶ Survoler / Toucher";
-        container.appendChild(badge);
-      }
 
       function startHoverPlay() {
         safePlay(video);
@@ -573,10 +599,6 @@ document.addEventListener("DOMContentLoaded", function () {
       ring.className = "dual-lens-ring";
       ring.setAttribute("aria-hidden", "true");
 
-      var badge = document.createElement("span");
-      badge.className = "video-hover-badge";
-      badge.textContent = "◉ Survoler / Glisser";
-
       var zoomBtn = document.createElement("button");
       zoomBtn.type = "button";
       zoomBtn.className = "dual-zoom-btn";
@@ -586,7 +608,6 @@ document.addEventListener("DOMContentLoaded", function () {
       stack.appendChild(vidTop);
       stack.appendChild(vidBot);
       stack.appendChild(ring);
-      stack.appendChild(badge);
       stack.appendChild(zoomBtn);
 
       return stack;
@@ -756,8 +777,6 @@ document.addEventListener("DOMContentLoaded", function () {
     videoEl.setAttribute("data-video-mode", next);
     delete videoEl.dataset.hoverBound;
 
-    var oldBadge = container.querySelector(".video-hover-badge");
-    if (oldBadge) oldBadge.remove();
     container.classList.remove("is-playing");
 
     if (next === "loop") {
@@ -1058,7 +1077,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var cloneDoc = document.documentElement.cloneNode(true);
 
     cloneDoc.querySelectorAll(
-      ".admin-dock, .admin-modal, .admin-toolbar, .admin-add-project-bar, .admin-media-overlay, .admin-add-card, .video-hover-badge"
+      ".admin-dock, .admin-modal, .admin-toolbar, .admin-add-project-bar, .admin-media-overlay, .admin-add-card"
     ).forEach(function (el) {
       el.remove();
     });
